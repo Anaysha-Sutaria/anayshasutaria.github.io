@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anaysha Sutaria — Associate Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #F6F1E9;
+  --ink: #18140F;
+  --rust: #C04E18;
+  --sand: #DDD0B4;
+  --muted: #7A6F62;
+  --rule: rgba(24,20,15,0.11);
+  --light-rust: rgba(192,78,24,0.07);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream); color: var(--ink);
+  font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.65; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999; opacity: 0.5;
+}
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.3rem 4rem;
+  background: rgba(246,241,233,0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-logo { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.nav-links { display: flex; gap: 2.4rem; list-style: none; }
+.nav-links a { font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; color: var(--ink); opacity: 0.55; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr; padding-top: 72px; }
+.hero-left {
+  padding: 8rem 4rem 6rem 5rem; display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--rule);
+}
+.eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--rust); display: flex; align-items: center; gap: 0.9rem; margin-bottom: 2.2rem;
+}
+.eyebrow::before { content: ''; display: block; width: 2.8rem; height: 1px; background: var(--rust); }
+.hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 6vw, 6.5rem); line-height: 1.03; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 2.4rem; }
+.hero-name em { font-style: italic; color: var(--rust); }
+.hero-bio { font-size: 1.05rem; line-height: 1.8; color: var(--muted); max-width: 500px; margin-bottom: 3rem; }
+.hero-bio strong { color: var(--ink); font-weight: 500; }
+.hero-cta { display: flex; gap: 1.2rem; align-items: center; }
+.btn-primary {
+  background: var(--ink); color: var(--cream); padding: 0.88rem 2.2rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+.btn-ghost { color: var(--ink); font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 0.2s; }
+.btn-ghost:hover { color: var(--rust); }
+.hero-right { padding: 8rem 5rem 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+.stat-stack { display: flex; flex-direction: column; }
+.stat-item { padding: 2.2rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 6rem 1fr; gap: 1.8rem; align-items: center; }
+.stat-item:first-child { border-top: 1px solid var(--rule); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; line-height: 1; color: var(--rust); }
+.stat-text { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+.stat-text strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.92rem; margin-bottom: 0.2rem; }
+
+/* SHARED */
+section { padding: 6.5rem 5rem; border-top: 1px solid var(--rule); }
+.sec-head { display: flex; align-items: baseline; gap: 1.4rem; margin-bottom: 4rem; }
+.sec-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); white-space: nowrap; }
+.sec-rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 0.25rem; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 400; line-height: 1.1; }
+
+/* IMPACT BAR */
+.impact-bar { background: var(--ink); color: var(--cream); padding: 6rem 5rem; border-top: none; }
+.impact-bar .sec-label { color: var(--rust); }
+.impact-bar .sec-rule { background: rgba(246,241,233,0.1); }
+.impact-bar .sec-title { color: var(--cream); }
+.impact-grid { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid rgba(246,241,233,0.1); }
+.impact-cell { padding: 2.5rem 1.8rem; border-right: 1px solid rgba(246,241,233,0.1); text-align: center; transition: background 0.2s; }
+.impact-cell:last-child { border-right: none; }
+.impact-cell:hover { background: rgba(192,78,24,0.18); }
+.impact-big { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--rust); line-height: 1; margin-bottom: 0.6rem; }
+.impact-desc { font-size: 0.73rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(246,241,233,0.45); line-height: 1.55; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); }
+.skill-card { padding: 2.4rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; transition: background 0.25s; }
+.skill-card::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--rust); transition: width 0.3s ease; }
+.skill-card:hover::after { width: 100%; }
+.skill-card:hover { background: var(--light-rust); }
+.skill-card:nth-child(3n) { border-right: none; }
+.skill-card:nth-child(n+6) { border-bottom: none; }
+.skill-ico { font-size: 1.3rem; margin-bottom: 1rem; }
+.skill-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; margin-bottom: 0.9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.04em; padding: 0.28rem 0.65rem; background: var(--sand); color: var(--ink); }
+
+/* PROJECTS */
+.project-list { display: flex; flex-direction: column; }
+.proj { display: grid; grid-template-columns: 3.5rem 1fr 2rem; gap: 2rem; padding: 3.2rem 0; border-bottom: 1px solid var(--rule); transition: padding-left 0.3s ease; }
+.proj:hover { padding-left: 0.8rem; }
+.proj-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); padding-top: 0.5rem; }
+.proj-meta { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.7rem; flex-wrap: wrap; }
+.proj-co { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); }
+.proj-badge { font-size: 0.72rem; color: var(--muted); background: var(--sand); padding: 0.18rem 0.6rem; }
+.proj-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 400; line-height: 1.2; margin-bottom: 0.9rem; }
+.proj-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.75; max-width: 720px; margin-bottom: 1.2rem; }
+.proj-highlights { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.2rem; }
+.proj-highlight { font-size: 0.85rem; color: var(--ink); line-height: 1.65; padding-left: 1.2rem; position: relative; }
+.proj-highlight::before { content: '→'; position: absolute; left: 0; color: var(--rust); font-size: 0.75rem; top: 0.1rem; }
+.proj-highlight strong { font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.pill { font-family: 'DM Mono', monospace; font-size: 0.63rem; color: var(--muted); border: 1px solid var(--rule); padding: 0.24rem 0.65rem; }
+.proj-arrow { font-size: 1.3rem; color: var(--muted); transition: color 0.2s, transform 0.2s; align-self: flex-start; padding-top: 0.3rem; }
+.proj:hover .proj-arrow { color: var(--rust); transform: translate(3px,-3px); }
+
+/* EXPERIENCE */
+.exp-list { display: flex; flex-direction: column; }
+.exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding: 3rem 0; border-bottom: 1px solid var(--rule); }
+.exp-item:last-child { border-bottom: none; }
+.exp-date { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); line-height: 1.7; }
+.exp-loc { font-size: 0.78rem; color: var(--muted); font-style: italic; margin-top: 0.3rem; }
+.exp-co { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.4rem; }
+.exp-role { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 1.2rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.exp-bullets li { font-size: 0.88rem; color: var(--muted); line-height: 1.7; padding-left: 1.3rem; position: relative; }
+.exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--rust); font-size: 0.75rem; top: 0.15rem; }
+.exp-bullets li strong { color: var(--ink); font-weight: 500; }
+
+/* EDUCATION */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.edu-card { padding: 2.6rem; border: 1px solid var(--rule); position: relative; overflow: hidden; transition: border-color 0.25s; }
+.edu-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--rust); transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s ease; }
+.edu-card:hover::before { transform: scaleY(1); }
+.edu-card:hover { border-color: rgba(192,78,24,0.35); }
+.edu-gpa { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--rust); line-height: 1; margin-bottom: 0.9rem; }
+.edu-school { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.35rem; }
+.edu-degree { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; line-height: 1.5; }
+.edu-date { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--rust); }
+
+/* CONTACT */
+.contact-wrap { text-align: center; padding: 9rem 5rem; }
+.contact-big { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 5.5rem); font-weight: 400; line-height: 1.08; margin-bottom: 1.8rem; }
+.contact-big em { font-style: italic; color: var(--rust); }
+.contact-sub { font-size: 1rem; color: var(--muted); max-width: 500px; margin: 0 auto 3rem; line-height: 1.75; }
+.contact-links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+.c-link { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink); padding: 0.9rem 2rem; border: 1px solid var(--rule); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.c-link:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.c-link.primary { background: var(--rust); color: var(--cream); border-color: var(--rust); }
+.c-link.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+footer { border-top: 1px solid var(--rule); padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.fi { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.2s; } .d3 { animation-delay: 0.34s; } .d4 { animation-delay: 0.48s; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { border-top: 1px solid var(--rule); padding: 4rem 2.5rem; }
+  .hero-left { border-right: none; padding: 7rem 2.5rem 3rem; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .impact-grid { grid-template-columns: repeat(3, 1fr); }
+  .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+  .edu-grid { grid-template-columns: 1fr; }
+  nav { padding: 1.1rem 2rem; }
+  section, .impact-bar { padding: 5rem 2.5rem; }
+  footer { padding: 1.8rem 2.5rem; flex-direction: column; gap: 0.6rem; text-align: center; }
+}
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .proj { grid-template-columns: 2.5rem 1fr; }
+  .proj-arrow { display: none; }
+  .nav-links { gap: 1.2rem; }
+  .contact-wrap { padding: 6rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Anaysha Sutaria</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="border-top:none;">
+  <div class="hero-left">
+    <div class="eyebrow fi d1">PM · Product Analyst · Business Analyst · Strategy · Open to Opportunities</div>
+    <h1 class="hero-name fi d2">Anaysha<br/><em>Sutaria</em></h1>
+    <p class="hero-bio fi d3">
+      I'm a product manager at a logistics startup, building client-facing tools from the ground up. I combine strong analytical skills with hands-on product execution, conducting user research, defining strategy, sizing markets, and shipping real software to real clients. Whether the problem calls for a product roadmap, a data dashboard, or a go-to-market strategy, I start with the user and work backwards from evidence.
+    </p>
+    <div class="hero-cta fi d4">
+      <a href="#projects" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-right fi d2">
+    <div class="stat-stack">
+      <div class="stat-item">
+        <div class="stat-num">30%</div>
+        <div class="stat-text"><strong>Operational effort reduced</strong>across 50+ daily workflows via 3 platform initiatives</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40%</div>
+        <div class="stat-text"><strong>Feature adoption increase</strong>driven by client training, onboarding & investor demos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$2M+</div>
+        <div class="stat-text"><strong>Operational planning influenced</strong>via SQL dashboards tracking 12+ KPIs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">25%</div>
+        <div class="stat-text"><strong>Sprint velocity accelerated</strong>across 8 Agile sprints, all features shipped on schedule</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT BAR -->
+<div class="impact-bar" id="impact">
+  <div class="sec-head">
+    <span class="sec-label">By the numbers</span>
+    <div class="sec-rule"></div>
+    <h2 class="sec-title">Impact at a glance</h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-cell">
+      <div class="impact-big">40+</div>
+      <div class="impact-desc">Defects resolved pre-release via UAT testing</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-big">20%</div>
+      <div class="impact-desc">Reduction in support tickets post-launch</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-big">20% QoQ</div>
+      <div class="impact-desc">Platform usage growth driven</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-big">4.8/5</div>
+      <div class="impact-desc">Teaching evaluation as TA at UT Dallas</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-big">3.89</div>
+      <div class="impact-desc">GPA — MS Information Technology & Management</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-head">
+    <span class="sec-label">Capabilities</span>
+    <div class="sec-rule"></div>
+    <h2 class="sec-title">PM · Analyst · Strategist</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-ico">🗺</div>
+      <div class="skill-name">Product Management</div>
+      <div class="tags">
+        <span class="tag">User Stories</span><span class="tag">Roadmapping</span><span class="tag">Backlog Prioritization</span>
+        <span class="tag">PRDs</span><span class="tag">Market Analysis</span><span class="tag">Stakeholder Alignment</span><span class="tag">TAM/SAM/SOM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-ico">⚙️</div>
+      <div class="skill-name">Technical Proficiency</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span><span class="tag">Power BI</span>
+        <span class="tag">Tableau</span><span class="tag">HTML/CSS</span><span class="tag">API Integration</span><span class="tag">ETL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-ico">📋</div>
+      <div class="skill-name">Project Management</div>
+      <div class="tags">
+        <span class="tag">Agile & Scrum</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+        <span class="tag">Sprint Planning</span><span class="tag">UAT Testing</span><span class="tag">Bug Triage</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-ico">🔍</div>
+      <div class="skill-name">UX & Research</div>
+      <div class="tags">
+        <span class="tag">User Interviews</span><span class="tag">Figma</span><span class="tag">Journey Mapping</span>
+        <span class="tag">Wireframing</span><span class="tag">Usability Testing</span><span class="tag">Persona Development</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-ico">📊</div>
+      <div class="skill-name">Analytics & BI</div>
+      <div class="tags">
+        <span class="tag">KPI Frameworks</span><span class="tag">A/B Testing</span><span class="tag">K-Means Clustering</span>
+        <span class="tag">Forecasting Models</span><span class="tag">Power BI Dashboards</span><span class="tag">North Star Metrics</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-ico">🎯</div>
+      <div class="skill-name">Strategy & Consulting</div>
+      <div class="tags">
+        <span class="tag">TAM/SAM/SOM</span><span class="tag">SWOT Analysis</span><span class="tag">Competitive Benchmarking</span>
+        <span class="tag">Go-to-Market</span><span class="tag">Business Modeling</span><span class="tag">Financial Projections</span>
+        <span class="tag">Executive Recommendations</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-ico">💬</div>
+      <div class="skill-name">Stakeholder Communication</div>
+      <div class="tags">
+        <span class="tag">Investor Demos</span><span class="tag">PRDs & Specs</span><span class="tag">Stakeholder Workshops</span>
+        <span class="tag">Client Onboarding</span><span class="tag">Executive Presentations</span><span class="tag">Requirements Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-head">
+    <span class="sec-label">Featured Work</span>
+    <div class="sec-rule"></div>
+    <h2 class="sec-title">Products & case studies</h2>
+  </div>
+  <div class="project-list">
+
+    <div class="proj">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-meta">
+          <span class="proj-co">Ascend Cargo Systems</span>
+          <span class="proj-badge">Logistics Startup · Client-Facing SaaS · 0→1</span>
+          <span class="proj-badge">Jan 2025 – Present</span>
+        </div>
+        <h3 class="proj-title">Appointment Management System</h3>
+        <p class="proj-desc">Ascend Cargo Systems is a logistics startup building SaaS tools for warehouse and freight clients. Ascend's client's yards had zero scheduling infrastructure: warehouse congestion, dock conflicts, and carrier miscommunication were costing client operations daily. I owned the entire product lifecycle from discovery to client rollout: user research, system design, wireframes, sprint execution, and post-launch stability.</p>
+        <div class="proj-highlights">
+          <div class="proj-highlight">Synthesized <strong>25+ client interviews</strong> and 6+ competitor analyses to define 5 core pain points shaping the roadmap.</div>
+          <div class="proj-highlight">Authored <strong>PRDs, 15+ user stories, and JIRA tickets</strong> — reducing manual operational effort by 30% across 50+ daily workflows.</div>
+          <div class="proj-highlight">Shipped all features across <strong>8 Agile sprints</strong> on schedule; accelerated sprint velocity by 25%.</div>
+          <div class="proj-highlight">Resolved <strong>40+ defects pre-release</strong> through UAT testing; reduced post-launch support tickets by 20%.</div>
+          <div class="proj-highlight">Delivered investor demos and onboarding sessions that drove <strong>40% feature adoption increase</strong> and 20% QoQ platform growth.</div>
+          <div class="proj-highlight">Built SQL dashboards in Power BI & Tableau tracking <strong>12+ KPIs</strong>, influencing $2M+ in operational planning.</div>
+        </div>
+        <div class="pills">
+          <span class="pill">Figma</span><span class="pill">Jira</span><span class="pill">Confluence</span><span class="pill">SQL</span>
+          <span class="pill">Power BI</span><span class="pill">User Research</span><span class="pill">Agile</span><span class="pill">Rule Engine Design</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-meta">
+          <span class="proj-co">Ascend Cargo Systems</span>
+          <span class="proj-badge">B2B SaaS · Logistics · Discovery</span>
+          <span class="proj-badge">Jan 2026 – Present</span>
+        </div>
+        <h3 class="proj-title">Yard Management System</h3>
+        <p class="proj-desc">Ascend's logistics clients had zero yard visibility; hostlers drove around manually hunting for trailers, shippers couldn't track driver arrivals, and abandoned drop trailers sat for months consuming yard space. As the PM at Ascend, I am leading the full discovery-to-design process for a real-time Yard Management System that will be shipped directly to clients, giving shippers complete situational awareness, digitizing driver workflows, and integrating with the Appointment Management System already live in production.</p>
+        <div class="proj-highlights">
+          <div class="proj-highlight">Uncovered 3 critical pain points through <strong>client discovery and user interviews</strong>: hostlers wasting time physically searching for trailers, shippers blind to driver arrivals and appointment adherence, and abandoned drop trailers occupying yard space for months with no carrier follow-up.</div>
+          <div class="proj-highlight">Conducted <strong>market research and competitor analysis</strong> across existing YMS platforms to identify feature gaps and define MVP scope — 9 feature areas scoped including yard inventory, check-in/out workflows, visual yard map, AMS/TMS integration, guard shack UX, notifications, audit & compliance, analytics, and offline UX.</div>
+          <div class="proj-highlight">Built <strong>low-fidelity wireframes</strong> for 5 core flows: yard setup, home dashboard, trailer information, and check-in — currently being validated with users and stakeholders.</div>
+          <div class="proj-highlight">Designed a <strong>color-coded visual yard map</strong> so dispatchers instantly see every slot's status (empty, occupied, reserved, blocked) and trailer details, eliminating manual radio check-ins by hostlers.</div>
+          <div class="proj-highlight">Scoped a <strong>carrier escalation & notification engine</strong>: configurable dwell-time alerts, pre-built SMS/email templates (e.g. "Your trailer is still in yard"), and supervisor escalation workflows to solve the abandoned trailer problem directly.</div>
+          <div class="proj-highlight">Designing <strong>deep integration with the live Appointment Management System and TMS</strong> — scan driver barcode at gate → auto-fill appointment → assign yard slot → update trailer status in real time.</div>
+        </div>
+        <div class="pills">
+          <span class="pill">Figma</span><span class="pill">Jira</span><span class="pill">User Interviews</span><span class="pill">Competitor Analysis</span>
+          <span class="pill">Lo-Fi Wireframes</span><span class="pill">Market Research</span><span class="pill">Client Discovery</span>
+          <span class="pill">AMS/TMS Integration</span><span class="pill">Agile</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-meta">
+          <span class="proj-co">ClosetIQ</span>
+          <span class="proj-badge">AI Consumer Hardware + SaaS</span>
+          <span class="proj-badge">Nov 2024 – Mar 2025</span>
+        </div>
+        <h3 class="proj-title">AI-Powered Wardrobe Management System</h3>
+        <p class="proj-desc">Independently led end-to-end strategy for an AI smart closet, RFID tracking, smart mirror interface, and an AI stylist that suggests outfits by occasion, weather, and personal taste. Built everything from market sizing to financial modeling to go-to-market.</p>
+        <div class="proj-highlights">
+          <div class="proj-highlight">Sized market opportunity: <strong>TAM $4.17B → SAM $1.13B → SOM $33.79M Year 1</strong>, targeting affluent urban professionals in NYC, LA, SF.</div>
+          <div class="proj-highlight">Designed <strong>dual-revenue model</strong>: hardware ($6K–$15K) + subscriptions ($10–$25/month) + future affiliate shopping revenue.</div>
+          <div class="proj-highlight">Defined <strong>North Star Metric</strong> (outfits generated/active user/month) and full KPI framework: churn, item usage %, referral growth.</div>
+          <div class="proj-highlight">Built GTM plan: influencer partnerships, <strong>Alexa/Google Home/Poshmark integrations</strong>, retail demo strategy across 3 cities.</div>
+        </div>
+        <div class="pills">
+          <span class="pill">Figma</span><span class="pill">Excel</span><span class="pill">Tableau</span><span class="pill">Market Sizing</span>
+          <span class="pill">Financial Modeling</span><span class="pill">GTM Strategy</span><span class="pill">AI Product</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-meta">
+          <span class="proj-co">Best Buy</span>
+          <span class="proj-badge">Strategic Marketing Case Study</span>
+          <span class="proj-badge">Jan – May 2025</span>
+        </div>
+        <h3 class="proj-title">Omnichannel Retail Strategy & AI Personalization</h3>
+        <p class="proj-desc">Led strategic evaluation of Best Buy's market position amid competition from Amazon and Walmart. Translated deep SWOT analysis and consumer behavior research into a concrete AI-driven growth strategy for loyalty, omnichannel, and in-store experience.</p>
+        <div class="proj-highlights">
+          <div class="proj-highlight">Identified <strong>68% of consumers webrooming</strong> as a key behavioral insight anchoring omnichannel recommendations.</div>
+          <div class="proj-highlight">Benchmarked against Amazon and Walmart; positioned <strong>Geek Squad and In-Home Advisors</strong> as defensible competitive moats.</div>
+          <div class="proj-highlight">Recommended <strong>AI-powered personalization, tiered loyalty programs</strong> with family sharing and cashback, and store-as-warehouse same-day delivery.</div>
+          <div class="proj-highlight">Proposed redesigning stores as <strong>immersive Tech Experience Hubs</strong> with demo zones and monthly brand events to drive retention.</div>
+        </div>
+        <div class="pills">
+          <span class="pill">Excel</span><span class="pill">SWOT Analysis</span><span class="pill">Competitive Benchmarking</span>
+          <span class="pill">Consumer Behavior</span><span class="pill">AI Strategy</span><span class="pill">Executive Presentation</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">05</div>
+      <div>
+        <div class="proj-meta">
+          <span class="proj-co">Academic Project</span>
+          <span class="proj-badge">Data Analytics · Visualization</span>
+          <span class="proj-badge">Jan – Mar 2024</span>
+        </div>
+        <h3 class="proj-title">Survival Analysis Dashboard — Titanic Dataset</h3>
+        <p class="proj-desc">Built an end-to-end analytics pipeline bridging statistical modeling in R with interactive Tableau dashboards via Rserve — a showcase of connecting back-end analytics with front-end data storytelling, directly applicable to product analytics roles.</p>
+        <div class="proj-highlights">
+          <div class="proj-highlight">Engineered features (Family Size, Title) from raw fields; applied <strong>K-means clustering with silhouette score validation</strong> to segment passengers.</div>
+          <div class="proj-highlight">Integrated R and Tableau via Rserve to <strong>dynamically render clustering output</strong> in interactive dashboards.</div>
+          <div class="proj-highlight">Key finding: female 1st-class passengers had <strong>highest survival cluster</strong>; age and class were strongest predictors.</div>
+        </div>
+        <div class="pills">
+          <span class="pill">R</span><span class="pill">Tableau</span><span class="pill">Rserve</span>
+          <span class="pill">K-Means Clustering</span><span class="pill">Feature Engineering</span><span class="pill">Data Storytelling</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-head">
+    <span class="sec-label">Experience</span>
+    <div class="sec-rule"></div>
+    <h2 class="sec-title">Where I've worked</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jan 2025 – Present</div>
+        <div class="exp-loc">San Francisco, CA</div>
+      </div>
+      <div>
+        <div class="exp-co">Ascend Cargo Systems</div>
+        <div class="exp-role">Associate Product Manager</div>
+        <ul class="exp-bullets">
+          <li>Building client-facing logistics SaaS products at an <strong>early-stage startup</strong> ,owning the full product lifecycle from user research and spec writing to engineering collaboration and client rollout.</li>
+          <li>Conducted market & competitor analysis across <strong>6+ logistics platforms</strong>; synthesized <strong>25+ client interviews</strong> to identify 5 key pain points shaping strategy.</li>
+          <li>Owned end-to-end delivery of <strong>3 platform initiatives</strong> — authored PRDs, roadmaps, 15+ user stories and JIRA tickets, reducing manual effort <strong>30%</strong> across 50+ daily workflows.</li>
+          <li>Collaborated with UI/UX & engineering across <strong>8 Agile sprints</strong> — accelerated velocity <strong>25%</strong> and shipped all features on schedule.</li>
+          <li>Led UAT testing, resolved <strong>40+ defects pre-release</strong>; reduced post-launch support tickets by <strong>20%</strong>.</li>
+          <li>Delivered investor demos and client onboarding — drove <strong>40% feature adoption increase</strong> and <strong>20% QoQ platform usage growth</strong>.</li>
+          <li>Built SQL dashboards in Power BI & Tableau tracking <strong>12+ KPIs</strong>, influencing <strong>$2M+ in operational planning decisions</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Aug 2024 – Dec 2024</div>
+        <div class="exp-loc">Dallas, TX</div>
+      </div>
+      <div>
+        <div class="exp-co">The University of Texas at Dallas</div>
+        <div class="exp-role">Graduate Teaching Assistant</div>
+        <ul class="exp-bullets">
+          <li>Taught PM fundamentals (Agile, SDLC, user story mapping) to <strong>50+ students</strong> across 3 courses — achieved <strong>4.8/5.0 teaching evaluation score</strong>.</li>
+          <li>Mentored <strong>15+ student teams</strong> on Jira, Tableau, and roadmapping; improved final project quality scores by <strong>35%</strong>.</li>
+          <li>Designed and delivered <strong>8 hands-on workshops</strong> on stakeholder management and data-driven decision making.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Feb 2023 – May 2023</div>
+      </div>
+      <div>
+        <div class="exp-co">JKV Solutions</div>
+        <div class="exp-role">Project Manager Intern</div>
+        <ul class="exp-bullets">
+          <li>Managed timelines, risks, and dependencies using Agile — improved <strong>on-time delivery by 20%</strong>.</li>
+          <li>Supported requirements gathering for <strong>5+ client initiatives</strong>, translating needs into <strong>30+ actionable sprint tasks</strong>.</li>
+          <li>Tracked project progress through dashboards, <strong>reducing leadership follow-ups by 25%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jun 2022 – Jul 2022</div>
+      </div>
+      <div>
+        <div class="exp-co">Innodel</div>
+        <div class="exp-role">Data Analyst Intern</div>
+        <ul class="exp-bullets">
+          <li>Analyzed <strong>100K+ row datasets</strong> in Python & SQL; built BI dashboards that <strong>reduced reporting time 40%</strong>, saving 15 hrs/week for planning teams.</li>
+          <li>Presented <strong>8 data-backed insights</strong> to non-technical government stakeholders, influencing <strong>$1M+ in budget allocation</strong>.</li>
+          <li>Automated 3 recurring reports via Python — improved data accuracy <strong>25%</strong> and enabled real-time leadership tracking.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Dec 2021 – Jan 2022</div>
+        <div class="exp-loc">St. Louis, MO</div>
+      </div>
+      <div>
+        <div class="exp-co">St. Louis University</div>
+        <div class="exp-role">Business Analyst Intern</div>
+        <ul class="exp-bullets">
+          <li>Analyzed client workflows for <strong>5+ projects</strong>, identifying inefficiencies that led to a <strong>15% reduction in manual effort</strong>.</li>
+          <li>Documented <strong>20+ functional & technical requirements</strong> from 10+ stakeholders to guide development and delivery.</li>
+          <li>Contributed to <strong>95% on-time delivery</strong> of project milestones through stakeholder communication and status reporting.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-head">
+    <span class="sec-label">Education</span>
+    <div class="sec-rule"></div>
+    <h2 class="sec-title">Academic background</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-gpa">3.89</div>
+      <div class="edu-school">The University of Texas at Dallas</div>
+      <div class="edu-degree">Master of Science — Information Technology & Management</div>
+      <div class="edu-date">Graduated May 2025</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-gpa">3.79</div>
+      <div class="edu-school">Gujarat Technological University</div>
+      <div class="edu-degree">Bachelor of Engineering — Computer Engineering</div>
+      <div class="edu-date">Graduated Jun 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-wrap" id="contact">
+  <h2 class="contact-big">Let's build something<br/><em>great together.</em></h2>
+  <p class="contact-sub">I'm actively looking for roles in Product Management, Product & Business Analysis, and Strategy Consulting. If you're building something ambitious and need someone who combines analytical depth with product execution — let's talk.</p>
+  <div class="contact-links">
+    <a href="mailto:anaysha.s14@gmail.com" class="c-link primary">Email Me</a>
+    <a href="https://www.linkedin.com/in/anayshasutaria/" target="_blank" class="c-link">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Anaysha Sutaria</span>
+  <span>APM · Product Analyst · BA · Strategy · Open to Opportunities</span>
+  <span>Built with intenti
